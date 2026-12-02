@@ -1,6 +1,6 @@
 # outage-data
 
-Графіки відключень електроенергії для Light Watcher (ESP32-C3) в єдиному форматі `data/<код>.json`.
+Графіки відключень електроенергії в єдиному форматі `data/<код>.json`.
 
 Воркфлоу `Import external regions` кожні ~10 хв копіює дані з відкритих джерел
 (`uapowerguardkit/outage-data-ua`, `yaroslav2901/OE_OUTAGE_DATA`, `vn-progr/gpv-voe-vinnytsia`, `szheliab/DNIPRO_CEK_PARSER`),
