@@ -9,7 +9,8 @@ on:
         required: false
         type: string
   schedule:
-    - cron: '*/10 * * * *'   # кожні 10 хв (GitHub може запускати рідше)
+    # Хвилини не кратні 10: GitHub часто пропускає запуски, призначені на :00/:10/:20... (пікове навантаження)
+    - cron: '3,13,23,33,43,53 * * * *'   # кожні 10 хв (GitHub може запускати рідше)
 concurrency:
   group: import-external
   cancel-in-progress: false
