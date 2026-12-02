@@ -59,7 +59,7 @@ export async function renderChangePng(browser, spec) {
       if (h1) h1.firstChild.nodeValue = h1.firstChild.nodeValue.replace('Графік відключень', 'Оновлено графік відключень');
       const st = document.createElement('style');
       st.textContent = '.chg-wrap{position:absolute;inset:0;display:flex;pointer-events:none}.chg-wrap i{flex:1}' +
-        '.chg-add{background:rgba(239,75,85,.62)}.chg-del{background:rgba(60,207,116,.62)}#today td{position:relative}';
+        '.chg-add{background:#fecbca}.chg-del{background:#bbf7d1}#today td{position:relative}';
       document.head.appendChild(st);
       const rows = document.querySelectorAll('#today tbody tr');
       rows.forEach((tr, ri) => {
@@ -74,10 +74,10 @@ export async function renderChangePng(browser, spec) {
       });
       const leg = document.querySelector('.legend');
       if (leg) {
-        for (const [c, t] of [['chg-del', 'Скасовано відключення'], ['chg-add', 'Додано відключення']]) {
+        for (const [c, t] of [['chg-add', 'Додано відключення'], ['chg-del', 'Відключення скасовано']]) {
           const it = document.createElement('div'); it.className = 'legend-item';
           it.innerHTML = '<span class="legend-box ' + c + '" style="display:inline-block"></span> ' + t;
-          leg.insertBefore(it, leg.firstChild);
+          leg.appendChild(it);
         }
       }
     }, diffs);
