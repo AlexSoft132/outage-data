@@ -3,6 +3,11 @@ permissions:
   contents: write
 on:
   workflow_dispatch:
+    inputs:
+      render_test:
+        description: 'Тест малювання без реальних змін, наприклад kyiv-region/GPV3.2 (результат іде в _test/)'
+        required: false
+        type: string
   schedule:
     - cron: '*/10 * * * *'   # кожні 10 хв (GitHub може запускати рідше)
 concurrency:
@@ -17,8 +22,10 @@ jobs:
         with:
           node-version: '20'
       - name: Import
+        env:
+          CHANGES_FILE: ${{ runner.temp }}/changes.json
         run: node scripts/import_external.mjs
-      - name: Commit changes
+      - name: Commit data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -27,3 +34,31 @@ jobs:
           git commit -m "chore: import external schedules"
           git pull --rebase origin main
           git push
+
+      # Картинки змін: окремо від імпорту даних, помилка тут НЕ зупиняє оновлення даних
+      - name: Check whether there is anything to render
+        id: need
+        env:
+          RT: ${{ github.event.inputs.render_test }}
+        run: |
+          n=$(node -e "const c=JSON.parse(require('fs').readFileSync(process.env.RUNNER_TEMP+'/changes.json','utf8'));console.log(c.reduce((a,r)=>a+r.groups.length,0))" 2>/dev/null || echo 0)
+          if [ "$n" -gt 0 ] || [ -n "$RT" ]; then echo "render=true" >> "$GITHUB_OUTPUT"; fi
+          echo "Змінених черг: $n"
+      - name: Install Playwright
+        if: steps.need.outputs.render == 'true'
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Render change images
+        id: render
+        if: steps.need.outputs.render == 'true'
+        continue-on-error: true
+        env:
+          RENDER_TEST: ${{ github.event.inputs.render_test }}
+        run: node scripts/render_changes.mjs "$RUNNER_TEMP/changes.json" "$RUNNER_TEMP/out"
+      - name: Publish images branch
+        if: steps.render.outcome == 'success' && steps.need.outputs.render == 'true'
+        continue-on-error: true
+        run: |
+          bash scripts/publish_images.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$RUNNER_TEMP/out" "$RUNNER_TEMP/imgs"

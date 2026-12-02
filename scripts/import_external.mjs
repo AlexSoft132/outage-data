@@ -56,6 +56,8 @@ function swapDays(fact) {
 
 await fs.mkdir('data', { recursive: true });
 let failed = 0;
+const changes = [];   // що змінилося відносно попередньої версії: для малювання картинок змін
+
 for (const id of ids) {
   const s = cfg.sources[id];
   const file = path.join('data', id + '.json');
@@ -83,7 +85,19 @@ for (const id of ids) {
       meta: { schemaVersion: '1.0.0', contentHash: hash, source: s.url, swapHalves: !!s.swapHalves },
     };
     if (prev?.meta?.contentHash === hash) { console.log(`[=] ${id}: без змін`); }
-    else { await fs.writeFile(file, JSON.stringify(out) + '\n'); console.log(`[+] ${id}: оновлено (${Object.keys(fact.data).length} діб)`); }
+    else {
+      if (prev?.fact?.data) {
+        const dayKeys = Object.keys(fact.data).sort();
+        const groups = Object.keys(fact.data[dayKeys[0]] || {});
+        const list = [];
+        for (const g of groups) {
+          const days = dayKeys.slice(0, 2).map(ts => ({ ts: Number(ts), old: prev.fact.data[ts]?.[g] ?? null, new: fact.data[ts]?.[g] }));
+          if (days.some(d => d.new && JSON.stringify(d.old) !== JSON.stringify(d.new))) list.push({ group: g, today: days[0], tomorrow: days[1] ?? null });
+        }
+        if (list.length) changes.push({ region: id, regionName: s.name, updated: fact.update || '', groups: list });
+      }
+      await fs.writeFile(file, JSON.stringify(out) + '\n'); console.log(`[+] ${id}: оновлено (${Object.keys(fact.data).length} діб)`);
+    }
   } catch (e) {
     failed++;
     console.warn(`[!] ${id}: ${e.message}`);
@@ -91,4 +105,6 @@ for (const id of ids) {
     if (prev) { prev.lastUpdateStatus = { status: 'error', ok: false, code: 0, message: e.message, at: now }; await fs.writeFile(file, JSON.stringify(prev, null, 2) + '\n'); }
   }
 }
+await fs.writeFile(process.env.CHANGES_FILE || 'changes.json', JSON.stringify(changes));
+console.log(`Змінених черг: ${changes.reduce((n, r) => n + r.groups.length, 0)}`);
 console.log(failed ? `Помилок: ${failed} з ${ids.length}` : `Готово: ${ids.length}`);
