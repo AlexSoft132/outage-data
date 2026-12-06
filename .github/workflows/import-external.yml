@@ -65,5 +65,10 @@ jobs:
           git add data
           if git diff --cached --quiet; then echo "Без змін"; exit 0; fi
           git commit -m "chore: import external schedules"
-          git pull --rebase origin main
-          git push
+          # Дані перегенеруються щоразу, тож при конфлікті з паралельним запуском беремо свіжий імпорт (-X theirs = наш коміт при rebase)
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 5 + 3))
+          done
+          exit 1
