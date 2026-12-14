@@ -1,0 +1,19 @@
+name: probe
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: probe
+      - run: |
+          mkdir -p sumy
+          for h in ee808b1031da40df63fdbbf89d3e928a 53b5a02c636e6d7eb4ffcc930c5facb9 05be0b9a33d734b5a6aaf5bdaff81d47 07edcb9b4a83e2e00ec854228558e502 54a3ed1b70e4053abf83568bc62f3b35 5fffc9222e251921fa99334adc84c223; do
+            curl -sSL -A "Mozilla/5.0" -o sumy/$h.png "https://www.soe.com.ua/uploads/public/news/$h.png" || true
+          done
+          ls -la sumy
+          git config user.name probe; git config user.email probe@example.com
+          git add sumy; git commit -m "sumy samples" || true; git push
