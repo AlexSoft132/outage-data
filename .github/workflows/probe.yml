@@ -7,12 +7,13 @@ jobs:
   probe:
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v4
       - name: Fetch samples
         run: |
           mkdir -p probe && cd probe
           UA="outage-data-import (github.com/AlexSoft132/outage-data)"
           get() { # name url
-            code=$(curl -sS -m 30 -A "$UA" -o "$1" -w '%{http_code} %{size_download}' "$2" 2>&1 || true)
+            code=$(curl -g -sS -m 30 -A "$UA" -o "$1" -w '%{http_code} %{size_download}' "$2" 2>&1 || true)
             echo "$1 $code $2" >> status.txt
           }
           get kirovohrad.html "https://t.me/s/SvitloKropyvnytskyiMisto"
