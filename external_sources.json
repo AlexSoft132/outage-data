@@ -89,6 +89,11 @@
       "name": "Кіровоградська область",
       "url": "https://t.me/s/SvitloKropyvnytskyiMisto",
       "adapter": "kirovohrad"
+    },
+    "sumy": {
+      "name": "Сумська область",
+      "url": "https://www.soe.com.ua/press-service/news",
+      "adapter": "sumy"
     }
   },
   "_defaults": {
