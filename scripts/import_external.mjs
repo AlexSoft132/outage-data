@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
 import { loadMykolaiv } from './adapters/mykolaiv.mjs';
 import { loadVolyn } from './adapters/volyn.mjs';
 import { loadKirovohrad } from './adapters/kirovohrad.mjs';
+import { loadKharkiv } from './adapters/kharkiv.mjs';
 
 const cfg = JSON.parse(await fs.readFile(new URL('../external_sources.json', import.meta.url), 'utf8'));
 const only = process.argv.slice(2);
@@ -20,7 +21,7 @@ const STATUS = new Set(['yes', 'no', 'first', 'second', 'maybe', 'mfirst', 'msec
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 
 // Джерела з адаптером (поле adapter у external_sources.json): дані беруться з API оператора й перетворюються у спільну схему
-const ADAPTERS = { mykolaiv: loadMykolaiv, volyn: loadVolyn, kirovohrad: loadKirovohrad };
+const ADAPTERS = { mykolaiv: loadMykolaiv, volyn: loadVolyn, kirovohrad: loadKirovohrad, kharkiv: loadKharkiv };
 
 async function load(url, adapter) {
   if (adapter) {
@@ -75,7 +76,18 @@ for (const id of ids) {
   let prev = null;
   try { prev = JSON.parse(await fs.readFile(file, 'utf8')); } catch {}
   try {
-    const src = await load(s.url, s.adapter);
+    let src;
+    try {
+      src = await load(s.url, s.adapter);
+      const e0 = validate(src);
+      if (e0) throw new Error('схема: ' + e0);
+      // дзеркало живе, але без сьогоднішньої доби — вважаємо джерело недоступним
+      if (s.fallbackAdapter && !Object.keys(src.fact.data).some(ts => Number(ts) * 1000 + 86400000 > Date.now())) throw new Error('немає актуальної доби');
+    } catch (e1) {
+      if (!s.fallbackAdapter) throw e1;
+      console.warn(`[~] ${id}: основне джерело не відповіло (${e1.message}), беремо запасне: ${s.fallbackAdapter}`);
+      src = await load(s.url, s.fallbackAdapter);
+    }
     const err = validate(src);
     if (err) throw new Error('схема: ' + err);
     const fact = s.swapHalves ? swapDays(src.fact) : src.fact;

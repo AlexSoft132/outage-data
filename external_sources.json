@@ -64,7 +64,8 @@
     },
     "kharkiv": {
       "name": "Харківська область",
-      "url": "https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Kharkivoblenerho.json"
+      "url": "https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Kharkivoblenerho.json",
+      "fallbackAdapter": "kharkiv"
     },
     "rivne": {
       "name": "Рівненська область",
