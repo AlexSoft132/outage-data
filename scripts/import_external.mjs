@@ -8,6 +8,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMykolaiv } from './adapters/mykolaiv.mjs';
 
 const cfg = JSON.parse(await fs.readFile(new URL('../external_sources.json', import.meta.url), 'utf8'));
 const only = process.argv.slice(2);
@@ -16,7 +17,14 @@ const SWAP = { first: 'second', second: 'first', mfirst: 'msecond', msecond: 'mf
 const STATUS = new Set(['yes', 'no', 'first', 'second', 'maybe', 'mfirst', 'msecond']);
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 
-async function load(url) {
+// Джерела з адаптером (поле adapter у external_sources.json): дані беруться з API оператора й перетворюються у спільну схему
+const ADAPTERS = { mykolaiv: loadMykolaiv };
+
+async function load(url, adapter) {
+  if (adapter) {
+    if (!ADAPTERS[adapter]) throw new Error('невідомий адаптер ' + adapter);
+    return await ADAPTERS[adapter]();
+  }
   if (process.env.EXTERNAL_BASE_DIR) {
     const name = url.split('/').pop();
     const hit = (await fs.readdir(process.env.EXTERNAL_BASE_DIR, { recursive: true })).find(p => path.basename(p) === name);
@@ -65,7 +73,7 @@ for (const id of ids) {
   let prev = null;
   try { prev = JSON.parse(await fs.readFile(file, 'utf8')); } catch {}
   try {
-    const src = await load(s.url);
+    const src = await load(s.url, s.adapter);
     const err = validate(src);
     if (err) throw new Error('схема: ' + err);
     const fact = s.swapHalves ? swapDays(src.fact) : src.fact;

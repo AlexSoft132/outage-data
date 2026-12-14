@@ -73,6 +73,11 @@
     "dnipro-cek": {
       "name": "Дніпро (ЦЕК)",
       "url": "https://raw.githubusercontent.com/szheliab/DNIPRO_CEK_PARSER/main/out/cek.json"
+    },
+    "mykolaiv": {
+      "name": "Миколаївська область",
+      "url": "https://off.energy.mk.ua/api/v2/schedule/active",
+      "adapter": "mykolaiv"
     }
   },
   "_defaults": {
