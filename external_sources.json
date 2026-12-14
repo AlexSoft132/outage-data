@@ -78,6 +78,16 @@
       "name": "Миколаївська область",
       "url": "https://off.energy.mk.ua/api/v2/schedule/active",
       "adapter": "mykolaiv"
+    },
+    "volyn": {
+      "name": "Волинська область",
+      "url": "https://api-voe-poweron.inneti.net/api/archive_gpv_graphs",
+      "adapter": "volyn"
+    },
+    "kirovohrad": {
+      "name": "Кіровоградська область",
+      "url": "https://t.me/s/SvitloKropyvnytskyiMisto",
+      "adapter": "kirovohrad"
     }
   },
   "_defaults": {

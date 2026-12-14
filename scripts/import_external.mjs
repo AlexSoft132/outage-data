@@ -9,6 +9,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { loadMykolaiv } from './adapters/mykolaiv.mjs';
+import { loadVolyn } from './adapters/volyn.mjs';
+import { loadKirovohrad } from './adapters/kirovohrad.mjs';
 
 const cfg = JSON.parse(await fs.readFile(new URL('../external_sources.json', import.meta.url), 'utf8'));
 const only = process.argv.slice(2);
@@ -18,7 +20,7 @@ const STATUS = new Set(['yes', 'no', 'first', 'second', 'maybe', 'mfirst', 'msec
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 
 // Джерела з адаптером (поле adapter у external_sources.json): дані беруться з API оператора й перетворюються у спільну схему
-const ADAPTERS = { mykolaiv: loadMykolaiv };
+const ADAPTERS = { mykolaiv: loadMykolaiv, volyn: loadVolyn, kirovohrad: loadKirovohrad };
 
 async function load(url, adapter) {
   if (adapter) {

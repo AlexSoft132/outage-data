@@ -4,7 +4,7 @@
 
 Воркфлоу `Import external regions` кожні ~10 хв копіює дані з відкритих джерел
 (`uapowerguardkit/outage-data-ua`, `yaroslav2901/OE_OUTAGE_DATA`, `vn-progr/gpv-voe-vinnytsia`, `szheliab/DNIPRO_CEK_PARSER`),
-а Миколаївська область читається напряму з API оператора (`scripts/adapters/mykolaiv.mjs`),
+а ще три області читаються напряму з джерел операторів (`scripts/adapters/`): Миколаївська (JSON API), Волинська (PNG-таблиця з API, розбір за кольорами клітинок), Кіровоградська (текст постів офіційного Telegram-каналу),
 перевіряє структуру і зберігає у `data/`. Перелік джерел: `external_sources.json`.
 
 Формат: `fact.data["<unix півночі>"]["GPVx.y"]["1".."24"]` = `yes/no/first/second/maybe/mfirst/msecond`.
