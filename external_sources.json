@@ -94,6 +94,11 @@
       "name": "Сумська область",
       "url": "https://www.soe.com.ua/press-service/news",
       "adapter": "sumy"
+    },
+    "chernivtsi": {
+      "name": "Чернівецька область",
+      "url": "https://oblenergo.cv.ua/shutdowns/",
+      "adapter": "chernivtsi"
     }
   },
   "_defaults": {

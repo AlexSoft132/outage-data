@@ -13,6 +13,7 @@ import { loadVolyn } from './adapters/volyn.mjs';
 import { loadKirovohrad } from './adapters/kirovohrad.mjs';
 import { loadKharkiv } from './adapters/kharkiv.mjs';
 import { loadSumy } from './adapters/sumy.mjs';
+import { loadChernivtsi } from './adapters/chernivtsi.mjs';
 
 const cfg = JSON.parse(await fs.readFile(new URL('../external_sources.json', import.meta.url), 'utf8'));
 const only = process.argv.slice(2);
@@ -22,7 +23,7 @@ const STATUS = new Set(['yes', 'no', 'first', 'second', 'maybe', 'mfirst', 'msec
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 
 // Джерела з адаптером (поле adapter у external_sources.json): дані беруться з API оператора й перетворюються у спільну схему
-const ADAPTERS = { mykolaiv: loadMykolaiv, volyn: loadVolyn, kirovohrad: loadKirovohrad, kharkiv: loadKharkiv, sumy: loadSumy };
+const ADAPTERS = { mykolaiv: loadMykolaiv, volyn: loadVolyn, kirovohrad: loadKirovohrad, kharkiv: loadKharkiv, sumy: loadSumy, chernivtsi: loadChernivtsi };
 
 async function load(url, adapter) {
   if (adapter) {
