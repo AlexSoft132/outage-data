@@ -17,3 +17,11 @@ export function hoursFromHalves(h) {
   for (let k = 0; k < 24; k++) { const a = h[2 * k], b = h[2 * k + 1]; o[String(k + 1)] = a && b ? 'no' : a ? 'first' : b ? 'second' : 'yes'; }
   return o;
 }
+
+// Якщо джерело вказало час оновлення «з майбутнього» (помилка на їхньому боці), підставляємо київський час імпорту.
+export function sanitizeUpdate(update, fallbackIso, nowMs = Date.now()) {
+  const m = /^(\d{2})\.(\d{2})\.(\d{4}) (\d{2}):(\d{2})$/.exec(String(update ?? ''));
+  if (!m) return update;
+  const t = (kyivMidnight(`${m[3]}-${m[2]}-${m[1]}`) + Number(m[4]) * 3600 + Number(m[5]) * 60) * 1000;
+  return t > nowMs + 15 * 60e3 ? kyivParts(Date.parse(fallbackIso)).stamp : update;
+}

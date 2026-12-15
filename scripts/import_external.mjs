@@ -14,6 +14,7 @@ import { loadKirovohrad } from './adapters/kirovohrad.mjs';
 import { loadKharkiv } from './adapters/kharkiv.mjs';
 import { loadSumy } from './adapters/sumy.mjs';
 import { loadChernivtsi } from './adapters/chernivtsi.mjs';
+import { sanitizeUpdate } from './adapters/kyiv.mjs';
 
 const cfg = JSON.parse(await fs.readFile(new URL('../external_sources.json', import.meta.url), 'utf8'));
 const only = process.argv.slice(2);
@@ -98,13 +99,15 @@ for (const id of ids) {
     const hash = sha(JSON.stringify(fact) + '|' + JSON.stringify(preset) + '|' + JSON.stringify(src.attention ?? src.emergency ?? null));
     // Файл пишемо компактно (без відступів): прошивка читає лише перші ~32 КБ відповіді, а з відступами fact для Києва (60 черг) не вміщається.
     // attention/emergency кладемо на початок файлу: прошивка читає лише перші ~32 КБ відповіді, а fact+preset дуже великі
+    const prevOrNow = prev?.meta?.contentHash === hash ? (prev.lastUpdated ?? now) : now;
     const out = {
       regionId: id,
       regionAffiliation: s.name,
       ...(src.attention !== undefined ? { attention: src.attention } : {}),
       ...(src.emergency !== undefined ? { emergency: src.emergency } : {}),
       lastUpdated: prev?.meta?.contentHash === hash ? (prev.lastUpdated ?? now) : now,
-      fact, preset,
+      fact: fact.update === undefined ? fact : { ...fact, update: sanitizeUpdate(fact.update, prevOrNow) },
+      preset,
       lastUpdateStatus: { status: 'imported', ok: true, code: 200, message: null, at: now },
       meta: { schemaVersion: '1.0.0', contentHash: hash, source: s.url, swapHalves: !!s.swapHalves },
     };
