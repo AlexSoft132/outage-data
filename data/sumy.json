@@ -327,8 +327,8 @@
     "status": "error",
     "ok": false,
     "code": 0,
-    "message": "цифру не розпізнано (відстань 38)",
-    "at": "2026-12-15T05:58:42.722Z"
+    "message": "fetch failed",
+    "at": "2026-12-15T06:01:18.033Z"
   },
   "meta": {
     "schemaVersion": "1.0.0",
