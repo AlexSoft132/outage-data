@@ -327,8 +327,8 @@
     "status": "error",
     "ok": false,
     "code": 0,
-    "message": "https://api-voe-poweron.inneti.net/api/archive_gpv_graphs?dateGraph[after]=2026-12-16: HTTP 500",
-    "at": "2026-12-17T09:20:38.922Z"
+    "message": "це не PNG",
+    "at": "2026-12-17T09:30:43.423Z"
   },
   "meta": {
     "schemaVersion": "1.0.0",
