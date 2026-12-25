@@ -327,8 +327,8 @@
     "status": "error",
     "ok": false,
     "code": 0,
-    "message": "fetch failed",
-    "at": "2026-12-25T21:10:41.630Z"
+    "message": "рядків 9 замість 12",
+    "at": "2026-12-25T21:20:33.126Z"
   },
   "meta": {
     "schemaVersion": "1.0.0",
