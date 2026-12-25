@@ -327,8 +327,8 @@
     "status": "error",
     "ok": false,
     "code": 0,
-    "message": "fetch failed",
-    "at": "2026-12-25T05:40:36.291Z"
+    "message": "дані застарілі: 2026-12-23T23:30",
+    "at": "2026-12-25T05:50:33.773Z"
   },
   "meta": {
     "schemaVersion": "1.0.0",
