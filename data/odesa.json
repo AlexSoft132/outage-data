@@ -330,8 +330,8 @@
     "status": "error",
     "ok": false,
     "code": 0,
-    "message": "HTTP 503",
-    "at": "2026-12-25T19:30:42.733Z"
+    "message": "схема: fact.data порожній",
+    "at": "2026-12-25T22:10:32.557Z"
   },
   "meta": {
     "schemaVersion": "1.0.0",
