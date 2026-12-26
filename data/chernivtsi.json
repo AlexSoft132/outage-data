@@ -327,8 +327,8 @@
     "status": "error",
     "ok": false,
     "code": 0,
-    "message": "fetch failed",
-    "at": "2026-12-26T22:50:38.803Z"
+    "message": "немає графіка на сьогодні чи завтра",
+    "at": "2026-12-26T23:00:58.636Z"
   },
   "meta": {
     "schemaVersion": "1.0.0",
