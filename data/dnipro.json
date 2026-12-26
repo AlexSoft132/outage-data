@@ -486,8 +486,8 @@
     "status": "error",
     "ok": false,
     "code": 0,
-    "message": "HTTP 503",
-    "at": "2026-12-26T17:40:32.158Z"
+    "message": "схема: fact.data порожній",
+    "at": "2026-12-26T22:10:35.851Z"
   },
   "meta": {
     "schemaVersion": "1.0.0",
